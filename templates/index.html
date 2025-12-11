@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>AI VTuber Dashboard</title>
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    </head>
+    <body>
+        <div class="app-container">
+            <header class="sidebar">
+                <div class="brand">
+                    <i class="fa-solid fa-robot fa-2x"></i>
+                    <h1>NEURO<br><span>CONTROL</span></h1>
+                </div>
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="label">Bilibili</span>
+                        <span id="status-bili" class="indicator offline">OFFLINE</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">YouTube</span>
+                        <span id="status-yt" class="indicator offline">OFFLINE</span>
+                    </div>
+                </div>
+                <nav class="actions">
+                    <button onclick="saveConfig()" class="btn btn-save">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Config
+                    </button>
+                </nav>
+            </header>
+            <main class="content">
+                <div class="grid-container">
+                    <div class="card control-card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                                <h2>Stream Connection</h2>
+                            </div>
+                        </div>
+                        <div class="card-body controls-body">
+                            <div class="control-group">
+                                <div class="service-info">
+                                    <i class="fa-brands fa-bilibili"></i>
+                                    <span>Bilibili Live</span>
+                                </div>
+                                <button id="btn-bili" onclick="toggleService('bili')" class="btn btn-toggle">Start</button>
+                            </div>
+                            <div class="control-group">
+                                <div class="service-info">
+                                    <i class="fa-brands fa-youtube"></i>
+                                    <span>YouTube Live</span>
+                                </div>
+                                <button id="btn-yt" onclick="toggleService('yt')" class="btn btn-toggle">Start</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card voice-card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                                <h2>Voice Input</h2>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="voice-controls">
+                                <div class="mic-wrapper">
+                                    <button id="record-btn" class="record-btn">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                    <button id="cancel-btn" class="cancel-btn hidden" title="Cancel Recording">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <div id="voice-status" class="voice-status">Tap to speak</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card config-card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fa-solid fa-sliders"></i>
+                                <h2>Configuration</h2>
+                            </div>
+                        </div>
+                        <div class="card-body scrollable">
+                            <form id="configForm">
+                                <div class="form-group">
+                                    <label>Language</label>
+                                    <select id="conf-lang" name="language">
+                                        <option value="en">English (en)</option>
+                                        <option value="zh">Chinese (zh)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Conversation Limit</label>
+                                    <input type="number" id="conf-limit" name="conversation_limit">
+                                </div>
+                                <div class="form-group">
+                                    <label>Bilibili Live URL</label>
+                                    <input type="text" id="conf-bili-url" name="bili_live_url">
+                                </div>
+                                <div class="form-group">
+                                    <label>YouTube Live ID</label>
+                                    <input type="text" id="conf-yt-id" name="yt_live_id">
+                                </div>
+                                <div class="form-group">
+                                    <label>Max Messages / Queue</label>
+                                    <input type="number" id="conf-max-msg" name="max_messages">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card role-card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fa-solid fa-user-tag"></i>
+                                <h2>Role / System Prompt</h2>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <textarea id="role-text" spellcheck="false"></textarea>
+                        </div>
+                    </div>
+                    <div class="card terminal-card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fa-solid fa-terminal"></i>
+                                <h2>System Logs</h2>
+                            </div>
+                            <button onclick="clearLogs()" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                        </div>
+                        <div class="terminal-window" id="log-window">
+                            <div class="log-entry system">System initialized... Connected to Neural Network.</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    </body>
+</html>
