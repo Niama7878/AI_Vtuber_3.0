@@ -147,3 +147,7 @@
 **特别说明**: 
 *   本项目提供的 `AI_Vtuber_3.0.zip` 是预先构建好的可执行版本，用户可以直接解压运行，**无需**购买任何 Unity 资产。
 *   若您希望修改 Unity 端的源码或场景布局，则必须支持原作者，购买正版 3D 模型和相关插件资产。请尊重版权。
+
+## 使用教程
+
+[YouTube](https://www.youtube.com/watch?v=t_5-yUKAs7w) [Bilibili](https://www.bilibili.com/video/BV1wfmXB6E8s)
